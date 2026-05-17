@@ -1,0 +1,171 @@
+/* public/style.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #f4f7fc;
+    color: #1a2c3e;
+    padding: 1.5rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #e0e7ef;
+    padding-bottom: 1rem;
+}
+
+h1 {
+    color: #2c3e66;
+    font-size: 1.9rem;
+}
+
+.student-info {
+    background: #eef2f7;
+    padding: 1.2rem;
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+}
+
+.student-info label {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+#studentName {
+    padding: 0.6rem 1rem;
+    border-radius: 40px;
+    border: 1px solid #cbd5e1;
+    flex: 2;
+    min-width: 180px;
+    font-size: 1rem;
+}
+
+.btn-primary, .btn-submit, .btn-secondary {
+    background: #2c3e66;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-primary:hover, .btn-submit:hover {
+    background: #1e2b48;
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    margin-top: 1rem;
+}
+
+.question-card {
+    background: #ffffff;
+    border: 1px solid #e2edf2;
+    border-radius: 20px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.question-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: #0b3b5f;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: #d4e0f0;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: normal;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f9fbfd;
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    border: 1px solid #dee4ec;
+}
+
+.spelling-input {
+    padding: 0.5rem 1rem;
+    width: 100%;
+    max-width: 300px;
+    border-radius: 30px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+}
+
+.form-actions {
+    text-align: center;
+    margin: 2rem 0 1rem;
+}
+
+.result-card {
+    background: #eaf7ea;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+#scoreDisplay {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1f8a4c;
+}
+
+.feedback-item {
+    border-top: 1px solid #cfe3cf;
+    padding: 0.5rem;
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 1rem;
+    }
+    .options {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+}

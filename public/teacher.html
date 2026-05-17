@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>教师监控端 - 单词测试成绩</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .student-card { background: #f8f9fa; margin: 1rem 0; padding: 1rem; border-radius: 12px; cursor: pointer; }
+        .student-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+        .detail-toggle { display: none; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 6px; text-align: left; }
+        .correct { color: green; }
+        .wrong { color: red; }
+        .btn-export { background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>👩‍🏫 教师监控端</h1>
+    <p>查看所有学生的答题详情与成绩</p>
+    <div>
+        <button id="refreshBtn" class="refresh-btn" style="background:#007bff;">🔄 刷新数据</button>
+        <button id="exportBtn" class="btn-export">📎 导出成绩为 CSV</button>
+    </div>
+    <div id="resultsList">加载中...</div>
+</div>
+<script>
+    async function fetchResults() {
+        const container = document.getElementById('resultsList');
+        container.innerHTML = '<p>加载中...</p>';
+        try {
+            const res = await fetch('/api/results');
+            const records = await res.json();
+            if (records.length === 0) {
+                container.innerHTML = '<p>暂无学生提交记录。</p>';
+                return;
+            }
+            let html = '';
+            records.forEach(record => {
+                const date = new Date(record.submit_time).toLocaleString();
+                html += `
+                    <div class="student-card" data-id="${record.id}">
+                        <div class="student-header">
+                            <strong>${escapeHtml(record.student_name)}</strong>
+                            <span>${record.score} / 100</span>
+                            <span>${date}</span>
+                        </div>
+                        <div class="detail-toggle" id="detail-${record.id}">
+                            <table class="detail-table">
+                                <thead>
+                                    <tr><th>#</th><th>题目</th><th>你的答案</th><th>正确答案</th><th>得分</th></tr>
+                                </thead>
+                                <tbody>
+                `;
+                record.details.forEach((item, idx) => {
+                    const statusClass = item.isCorrect ? 'correct' : 'wrong';
+                    const pointsShow = item.isCorrect ? '✓ 5分' : '✗ 0分';
+                    let questionDisplay = '';
+                    if (item.type === 'choice') {
+                        questionDisplay = `【选择】${item.questionText}`;
+                    } else {
+                        questionDisplay = `【拼写】${item.questionText}`;
+                    }
+                    html += `
+                        <tr>
+                            <td>${idx+1}</td>
+                            <td>${escapeHtml(questionDisplay)}</td>
+                            <td class="${statusClass}">${escapeHtml(item.userAnswer) || '(未作答)'}</td>
+                            <td>${escapeHtml(item.correctAnswer)}</td>
+                            <td class="${statusClass}">${pointsShow}</td>
+                        </tr>
+                    `;
+                });
+                html += `</tbody></table></div></div>`;
+            });
+            container.innerHTML = html;
+            document.querySelectorAll('.student-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if(e.target.tagName === 'BUTTON') return;
+                    const id = card.dataset.id;
+                    const detailDiv = document.getElementById(`detail-${id}`);
+                    if (detailDiv.style.display === 'none' || !detailDiv.style.display) {
+                        detailDiv.style.display = 'block';
+                    } else {
+                        detailDiv.style.display = 'none';
+                    }
+                });
+            });
+        } catch(err) {
+            console.error(err);
+            container.innerHTML = '<p>加载失败，请检查网络。</p>';
+        }
+    }
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+    document.getElementById('refreshBtn').addEventListener('click', fetchResults);
+    document.getElementById('exportBtn').addEventListener('click', () => {
+        window.location.href = '/api/export';
+    });
+    fetchResults();
+    setInterval(fetchResults, 10000);
+</script>
+</body>
+</html>

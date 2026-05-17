@@ -1,0 +1,9 @@
+word-exam/
+├── package.json
+├── server.js
+├── words.js
+└── public/
+    ├── student.html
+    ├── teacher.html
+    ├── style.css
+    └── student.js
